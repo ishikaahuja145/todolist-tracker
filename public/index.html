@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bloom Todo</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="auth-panel" id="authPanel">
+        <div class="brand">
+          <span class="brand-mark">B</span>
+          <div>
+            <h1>Bloom Todo</h1>
+            <p>Plan days, preview months, and grow your score.</p>
+          </div>
+        </div>
+
+        <div class="auth-card">
+          <div class="tabs">
+            <button class="tab active" data-auth-tab="login" type="button">Login</button>
+            <button class="tab" data-auth-tab="register" type="button">Register</button>
+          </div>
+
+          <form id="loginForm" class="auth-form">
+            <label>
+              Email
+              <input type="email" name="email" required />
+            </label>
+            <label>
+              Password
+              <input type="password" name="password" required />
+            </label>
+            <button class="primary-button" type="submit">Login</button>
+          </form>
+
+          <form id="registerForm" class="auth-form hidden">
+            <label>
+              Name
+              <input type="text" name="name" required />
+            </label>
+            <label>
+              Email
+              <input type="email" name="email" required />
+            </label>
+            <label>
+              Password
+              <input type="password" name="password" minlength="6" required />
+            </label>
+            <button class="primary-button" type="submit">Create account</button>
+          </form>
+
+          <p class="message" id="authMessage"></p>
+        </div>
+      </section>
+
+      <section class="dashboard hidden" id="dashboard">
+        <header class="dashboard-header">
+          <div>
+            <p class="eyebrow">Personal dashboard</p>
+            <h2 id="welcomeTitle">Today</h2>
+          </div>
+          <button class="ghost-button" id="logoutButton" type="button">Logout</button>
+        </header>
+
+        <section class="toolbar">
+          <div class="view-toggle">
+            <button class="active" data-view="day" type="button">Day</button>
+            <button data-view="month" type="button">Month</button>
+          </div>
+          <input id="selectedDate" type="date" />
+        </section>
+
+        <section class="content-grid">
+          <div class="task-column">
+            <form class="task-form" id="taskForm">
+              <label>
+                Task
+                <input type="text" name="title" placeholder="Finish math worksheet" required />
+              </label>
+              <label>
+                Notes
+                <input type="text" name="notes" placeholder="Optional details" />
+              </label>
+              <label>
+                Due date
+                <input type="date" name="dueDate" required />
+              </label>
+              <button class="primary-button" type="submit">Add task</button>
+            </form>
+
+            <div class="section-heading">
+              <h3 id="taskListTitle">Day preview</h3>
+              <span id="taskCount">0 tasks</span>
+            </div>
+            <div class="task-list" id="taskList"></div>
+          </div>
+
+          <aside class="progress-panel">
+            <div class="progress-ring" id="progressRing">
+              <span id="progressPercent">0%</span>
+            </div>
+            <h3>Completion score</h3>
+            <p id="progressCopy">Add tasks to begin tracking your progress.</p>
+
+            <div class="score-grid">
+              <div>
+                <span>50%</span>
+                <strong id="scoreFifty">0</strong>
+              </div>
+              <div>
+                <span>80%</span>
+                <strong id="scoreEighty">0</strong>
+              </div>
+              <div>
+                <span>100%</span>
+                <strong id="scoreHundred">0</strong>
+              </div>
+            </div>
+
+            <div class="progress-sheet">
+              <div class="section-heading">
+                <h3>Progress sheet</h3>
+                <span id="totalScore">0 pts</span>
+              </div>
+              <div id="progressRows" class="progress-rows"></div>
+            </div>
+          </aside>
+        </section>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
